@@ -28,15 +28,7 @@
 
 <br/>
 
-<div align="center">
-  <img src="./assets/divider.svg" width="100%" alt="" />
-</div>
-
 ### `02 //` ✦ Featured Missions
-
-<div align="center">
-  <img src="./assets/showcase.svg" width="100%" alt="Selected work" />
-</div>
 
 <div align="center">
   <table>
@@ -55,10 +47,6 @@
 
 <br/>
 
-<div align="center">
-  <img src="./assets/divider.svg" width="100%" alt="" />
-</div>
-
 ### `03 //` ✦ Core Stack
 
 <div align="center">
@@ -72,10 +60,6 @@
 </div>
 
 <br/>
-
-<div align="center">
-  <img src="./assets/divider.svg" width="100%" alt="" />
-</div>
 
 ### `04 //` ✦ GitHub Activity
 

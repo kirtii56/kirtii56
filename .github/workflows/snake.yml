@@ -1,6 +1,8 @@
 name: Generate contribution snake
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
@@ -12,14 +14,22 @@ jobs:
   snake:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
-          outputs: dist/snake.svg?palette=github-dark&color_snake=#F2B705&color_dots=#161b22,#4a382a,#8a5a2b,#c97b4a,#f2b705
+          outputs: dist/snake.svg?palette=github-dark&color_snake=#89B4FA&color_dots=#161b22,#1e3a8a,#2563eb,#60a5fa,#e5c07b
 
-      - uses: crazy-max/ghaction-github-pages@v4
-        with:
-          target_branch: output
-          build_dir: dist
+      - name: Publish to the output branch
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIT_AUTHOR_NAME: Kirti
+          GIT_AUTHOR_EMAIL: ""
+          GIT_COMMITTER_NAME: Kirti
+          GIT_COMMITTER_EMAIL: ""
+        run: |
+          mkdir publish
+          sudo cp dist/snake.svg publish/snake.svg
+          tree=$(printf '100644 blob %s\tsnake.svg\n' "$(git hash-object -w publish/snake.svg)" | git mktree)
+          commit=$(git commit-tree "$tree" -m "Update contribution snake")
+          git push --force origin "$commit:refs/heads/output"
